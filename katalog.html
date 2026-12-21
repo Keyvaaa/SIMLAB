@@ -1,0 +1,856 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Katalog Inventaris | SIMLAB-RPL</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .pink-gradient {
+            background: linear-gradient(135deg, #f9a8d4, #ec4899, #be185d);
+        }
+
+        .pink-text {
+            background: linear-gradient(90deg, #ec4899, #be185d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .item-card {
+            transition: all 0.3s ease;
+        }
+
+        .item-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(236, 72, 153, 0.13);
+        }
+    </style>
+</head>
+
+<body class="bg-pink-50/40 text-slate-700">
+
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-pink-100">
+
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+
+            <!-- LOGO -->
+            <a href="index.html" class="flex items-center gap-3">
+
+                <div class="pink-gradient text-white w-11 h-11 rounded-xl flex items-center justify-center font-bold text-xl shadow-lg shadow-pink-200">
+                    S
+                </div>
+
+                <div>
+                    <h1 class="font-extrabold text-slate-900 text-lg">
+                        SIMLAB<span class="pink-text">-RPL</span>
+                    </h1>
+
+                    <p class="text-xs text-pink-400 tracking-widest">
+                        LABORATORY SYSTEM
+                    </p>
+                </div>
+
+            </a>
+
+
+            <!-- NAVIGATION -->
+            <nav class="hidden md:flex gap-8 font-semibold text-sm">
+
+                <a href="index.html" class="hover:text-pink-600 transition">
+                    Beranda
+                </a>
+
+                <a href="katalog.html" class="text-pink-600">
+                    Katalog
+                </a>
+
+                <a href="form-aksi.html" class="hover:text-pink-600 transition">
+                    Peminjaman
+                </a>
+
+            </nav>
+
+
+            <!-- LOGIN -->
+            <a href="login.html"
+               class="pink-gradient text-white px-5 py-3 rounded-xl font-semibold text-sm shadow-md shadow-pink-200 hover:opacity-90 transition">
+                Login Admin
+            </a>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ================= HERO KATALOG ================= -->
+
+    <section class="pink-gradient text-white relative overflow-hidden">
+
+        <div class="absolute -top-20 -right-20 w-80 h-80 bg-white/10 rounded-full blur-2xl"></div>
+
+        <div class="absolute -bottom-24 -left-20 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-6 py-16 relative z-10">
+
+            <span class="bg-white/20 border border-white/30 px-4 py-2 rounded-full text-xs font-bold">
+                ♡ INVENTARIS LABORATORIUM
+            </span>
+
+            <h2 class="text-4xl md:text-5xl font-extrabold mt-6">
+                Katalog Alat & Perangkat
+            </h2>
+
+            <p class="mt-4 text-pink-50 max-w-2xl leading-7">
+                Temukan berbagai perlengkapan laboratorium RPL.
+                Periksa ketersediaan barang dan pilih alat yang
+                ingin kamu pinjam untuk kebutuhan praktik.
+            </p>
+
+            <div class="flex flex-wrap gap-4 mt-8">
+
+                <div class="bg-white/20 backdrop-blur-md rounded-xl px-5 py-3">
+                    <p class="text-2xl font-bold">08</p>
+                    <p class="text-xs text-pink-50">Jenis Barang</p>
+                </div>
+
+                <div class="bg-white/20 backdrop-blur-md rounded-xl px-5 py-3">
+                    <p class="text-2xl font-bold">4</p>
+                    <p class="text-xs text-pink-50">Kategori</p>
+                </div>
+
+                <div class="bg-white/20 backdrop-blur-md rounded-xl px-5 py-3">
+                    <p class="text-2xl font-bold">♡</p>
+                    <p class="text-xs text-pink-50">Mudah Diakses</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= KATALOG INVENTARIS ================= -->
+
+    <main class="max-w-7xl mx-auto px-6 py-16">
+
+        <!-- JUDUL -->
+        <div class="flex flex-col md:flex-row justify-between md:items-end gap-5">
+
+            <div>
+
+                <p class="text-pink-600 font-bold text-sm uppercase tracking-widest">
+                    Daftar Inventaris
+                </p>
+
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-2">
+                    Perlengkapan Laboratorium
+                </h2>
+
+                <p class="text-slate-500 mt-3">
+                    Pilih perlengkapan yang tersedia sesuai kebutuhan praktikmu.
+                </p>
+
+            </div>
+
+            <a href="form-aksi.html"
+               class="pink-gradient text-white px-5 py-3 rounded-xl font-bold text-sm text-center shadow-md shadow-pink-200 hover:opacity-90 transition">
+
+                + Ajukan Peminjaman
+
+            </a>
+
+        </div>
+
+
+
+        <!-- SEARCH & FILTER -->
+        <div class="bg-white border border-pink-100 rounded-2xl p-5 shadow-sm mt-9">
+
+            <div class="grid md:grid-cols-3 gap-4">
+
+                <!-- SEARCH -->
+                <div class="md:col-span-2">
+
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">
+                        Cari Barang
+                    </label>
+
+                    <div class="relative">
+
+                        <span class="absolute left-4 top-3.5 text-pink-400">
+                            🔍
+                        </span>
+
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Cari nama barang atau kode inventaris..."
+                            class="w-full border border-pink-100 bg-pink-50/40 rounded-xl py-3 pl-11 pr-4 outline-none focus:border-pink-400 focus:ring-2 focus:ring-pink-100 transition">
+
+                    </div>
+
+                </div>
+
+
+                <!-- FILTER -->
+                <div>
+
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">
+                        Kategori Barang
+                    </label>
+
+                    <select
+                        id="categoryFilter"
+                        class="w-full border border-pink-100 bg-pink-50/40 rounded-xl px-4 py-3 outline-none focus:border-pink-400">
+
+                        <option value="semua">Semua Kategori</option>
+                        <option value="komputer">Komputer</option>
+                        <option value="aksesori">Aksesori</option>
+                        <option value="jaringan">Jaringan</option>
+                        <option value="peralatan">Peralatan</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- INFORMASI KATALOG -->
+        <div class="flex justify-between items-center mt-9 mb-5">
+
+            <h3 class="font-bold text-slate-800">
+                Semua Barang
+            </h3>
+
+            <p class="text-sm text-slate-400" id="itemCount">
+                Menampilkan 8 barang
+            </p>
+
+        </div>
+
+
+
+        <!-- GRID KATALOG -->
+        <div id="catalogContainer" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+
+            <!-- BARANG 1 -->
+            <article class="item-card bg-white border border-pink-100 rounded-2xl p-5 shadow-sm"
+                data-name="laptop lenovo thinkpad" data-code="LAB-001" data-category="komputer">
+
+                <div class="bg-gradient-to-br from-pink-100 to-rose-50 rounded-xl h-40 flex items-center justify-center text-6xl">
+                    💻
+                </div>
+
+                <div class="flex justify-between items-center mt-5">
+
+                    <span class="bg-pink-100 text-pink-700 px-3 py-1 rounded-full text-xs font-bold">
+                        Komputer
+                    </span>
+
+                    <span class="text-xs text-slate-400">
+                        LAB-001
+                    </span>
+
+                </div>
+
+                <h3 class="font-bold text-slate-900 text-lg mt-4">
+                    Laptop Lenovo ThinkPad
+                </h3>
+
+                <p class="text-sm text-slate-500 mt-2">
+                    Laptop untuk kebutuhan praktik pemrograman dan pengembangan aplikasi.
+                </p>
+
+                <div class="border-t border-pink-100 mt-5 pt-4 flex justify-between text-sm">
+
+                    <span class="text-slate-500">Stok tersedia</span>
+                    <span class="font-bold text-emerald-600">8 / 12 unit</span>
+
+                </div>
+
+                <div class="mt-2 flex justify-between items-center">
+
+                    <span class="text-xs text-slate-400">Kondisi: Baik</span>
+
+                    <span class="text-xs bg-emerald-50 text-emerald-600 px-2 py-1 rounded-full">
+                        Tersedia
+                    </span>
+
+                </div>
+
+                <a href="form-aksi.html?item=LAB-001"
+                   class="block text-center pink-gradient text-white font-bold text-sm py-3 rounded-xl mt-5 hover:opacity-90 transition">
+                    Ajukan Peminjaman
+                </a>
+
+            </article>
+
+
+
+            <!-- BARANG 2 -->
+            <article class="item-card bg-white border border-pink-100 rounded-2xl p-5 shadow-sm"
+                data-name="mouse logitech" data-code="LAB-002" data-category="aksesori">
+
+                <div class="bg-gradient-to-br from-pink-100 to-rose-50 rounded-xl h-40 flex items-center justify-center text-6xl">
+                    🖱️
+                </div>
+
+                <div class="flex justify-between items-center mt-5">
+
+                    <span class="bg-pink-100 text-pink-700 px-3 py-1 rounded-full text-xs font-bold">
+                        Aksesori
+                    </span>
+
+                    <span class="text-xs text-slate-400">
+                        LAB-002
+                    </span>
+
+                </div>
+
+                <h3 class="font-bold text-slate-900 text-lg mt-4">
+                    Mouse Logitech
+                </h3>
+
+                <p class="text-sm text-slate-500 mt-2">
+                    Perangkat input untuk mengoperasikan komputer laboratorium.
+                </p>
+
+                <div class="border-t border-pink-100 mt-5 pt-4 flex justify-between text-sm">
+
+                    <span class="text-slate-500">Stok tersedia</span>
+                    <span class="font-bold text-emerald-600">20 / 25 unit</span>
+
+                </div>
+
+                <div class="mt-2 flex justify-between items-center">
+
+                    <span class="text-xs text-slate-400">Kondisi: Baik</span>
+
+                    <span class="text-xs bg-emerald-50 text-emerald-600 px-2 py-1 rounded-full">
+                        Tersedia
+                    </span>
+
+                </div>
+
+                <a href="form-aksi.html?item=LAB-002"
+                   class="block text-center pink-gradient text-white font-bold text-sm py-3 rounded-xl mt-5 hover:opacity-90 transition">
+                    Ajukan Peminjaman
+                </a>
+
+            </article>
+
+
+
+            <!-- BARANG 3 -->
+            <article class="item-card bg-white border border-pink-100 rounded-2xl p-5 shadow-sm"
+                data-name="keyboard mechanical" data-code="LAB-003" data-category="aksesori">
+
+                <div class="bg-gradient-to-br from-pink-100 to-rose-50 rounded-xl h-40 flex items-center justify-center text-6xl">
+                    ⌨️
+                </div>
+
+                <div class="flex justify-between items-center mt-5">
+
+                    <span class="bg-pink-100 text-pink-700 px-3 py-1 rounded-full text-xs font-bold">
+                        Aksesori
+                    </span>
+
+                    <span class="text-xs text-slate-400">
+                        LAB-003
+                    </span>
+
+                </div>
+
+                <h3 class="font-bold text-slate-900 text-lg mt-4">
+                    Keyboard Mechanical
+                </h3>
+
+                <p class="text-sm text-slate-500 mt-2">
+                    Keyboard untuk mendukung aktivitas pengetikan dan pemrograman.
+                </p>
+
+                <div class="border-t border-pink-100 mt-5 pt-4 flex justify-between text-sm">
+
+                    <span class="text-slate-500">Stok tersedia</span>
+                    <span class="font-bold text-emerald-600">12 / 15 unit</span>
+
+                </div>
+
+                <div class="mt-2 flex justify-between items-center">
+
+                    <span class="text-xs text-slate-400">Kondisi: Baik</span>
+
+                    <span class="text-xs bg-emerald-50 text-emerald-600 px-2 py-1 rounded-full">
+                        Tersedia
+                    </span>
+
+                </div>
+
+                <a href="form-aksi.html?item=LAB-003"
+                   class="block text-center pink-gradient text-white font-bold text-sm py-3 rounded-xl mt-5 hover:opacity-90 transition">
+                    Ajukan Peminjaman
+                </a>
+
+            </article>
+
+
+
+            <!-- BARANG 4 -->
+            <article class="item-card bg-white border border-pink-100 rounded-2xl p-5 shadow-sm"
+                data-name="monitor led 22 inci" data-code="LAB-004" data-category="komputer">
+
+                <div class="bg-gradient-to-br from-pink-100 to-rose-50 rounded-xl h-40 flex items-center justify-center text-6xl">
+                    🖥️
+                </div>
+
+                <div class="flex justify-between items-center mt-5">
+
+                    <span class="bg-pink-100 text-pink-700 px-3 py-1 rounded-full text-xs font-bold">
+                        Komputer
+                    </span>
+
+                    <span class="text-xs text-slate-400">
+                        LAB-004
+                    </span>
+
+                </div>
+
+                <h3 class="font-bold text-slate-900 text-lg mt-4">
+                    Monitor LED 22 Inci
+                </h3>
+
+                <p class="text-sm text-slate-500 mt-2">
+                    Monitor untuk menampilkan hasil proses komputer.
+                </p>
+
+                <div class="border-t border-pink-100 mt-5 pt-4 flex justify-between text-sm">
+
+                    <span class="text-slate-500">Stok tersedia</span>
+                    <span class="font-bold text-emerald-600">7 / 10 unit</span>
+
+                </div>
+
+                <div class="mt-2 flex justify-between items-center">
+
+                    <span class="text-xs text-slate-400">Kondisi: Baik</span>
+
+                    <span class="text-xs bg-emerald-50 text-emerald-600 px-2 py-1 rounded-full">
+                        Tersedia
+                    </span>
+
+                </div>
+
+                <a href="form-aksi.html?item=LAB-004"
+                   class="block text-center pink-gradient text-white font-bold text-sm py-3 rounded-xl mt-5 hover:opacity-90 transition">
+                    Ajukan Peminjaman
+                </a>
+
+            </article>
+
+
+
+            <!-- BARANG 5 -->
+            <article class="item-card bg-white border border-pink-100 rounded-2xl p-5 shadow-sm"
+                data-name="kabel lan 5 meter" data-code="LAB-005" data-category="jaringan">
+
+                <div class="bg-gradient-to-br from-pink-100 to-rose-50 rounded-xl h-40 flex items-center justify-center text-6xl">
+                    🔌
+                </div>
+
+                <div class="flex justify-between items-center mt-5">
+
+                    <span class="bg-pink-100 text-pink-700 px-3 py-1 rounded-full text-xs font-bold">
+                        Jaringan
+                    </span>
+
+                    <span class="text-xs text-slate-400">
+                        LAB-005
+                    </span>
+
+                </div>
+
+                <h3 class="font-bold text-slate-900 text-lg mt-4">
+                    Kabel LAN 5 Meter
+                </h3>
+
+                <p class="text-sm text-slate-500 mt-2">
+                    Kabel jaringan untuk menghubungkan perangkat komputer.
+                </p>
+
+                <div class="border-t border-pink-100 mt-5 pt-4 flex justify-between text-sm">
+
+                    <span class="text-slate-500">Stok tersedia</span>
+                    <span class="font-bold text-emerald-600">24 / 30 unit</span>
+
+                </div>
+
+                <div class="mt-2 flex justify-between items-center">
+
+                    <span class="text-xs text-slate-400">Kondisi: Baik</span>
+
+                    <span class="text-xs bg-emerald-50 text-emerald-600 px-2 py-1 rounded-full">
+                        Tersedia
+                    </span>
+
+                </div>
+
+                <a href="form-aksi.html?item=LAB-005"
+                   class="block text-center pink-gradient text-white font-bold text-sm py-3 rounded-xl mt-5 hover:opacity-90 transition">
+                    Ajukan Peminjaman
+                </a>
+
+            </article>
+
+
+
+            <!-- BARANG 6 -->
+            <article class="item-card bg-white border border-pink-100 rounded-2xl p-5 shadow-sm"
+                data-name="router tp-link" data-code="LAB-006" data-category="jaringan">
+
+                <div class="bg-gradient-to-br from-pink-100 to-rose-50 rounded-xl h-40 flex items-center justify-center text-6xl">
+                    📡
+                </div>
+
+                <div class="flex justify-between items-center mt-5">
+
+                    <span class="bg-pink-100 text-pink-700 px-3 py-1 rounded-full text-xs font-bold">
+                        Jaringan
+                    </span>
+
+                    <span class="text-xs text-slate-400">
+                        LAB-006
+                    </span>
+
+                </div>
+
+                <h3 class="font-bold text-slate-900 text-lg mt-4">
+                    Router TP-Link
+                </h3>
+
+                <p class="text-sm text-slate-500 mt-2">
+                    Perangkat untuk mengatur dan mendistribusikan koneksi jaringan.
+                </p>
+
+                <div class="border-t border-pink-100 mt-5 pt-4 flex justify-between text-sm">
+
+                    <span class="text-slate-500">Stok tersedia</span>
+                    <span class="font-bold text-emerald-600">5 / 8 unit</span>
+
+                </div>
+
+                <div class="mt-2 flex justify-between items-center">
+
+                    <span class="text-xs text-slate-400">Kondisi: Baik</span>
+
+                    <span class="text-xs bg-emerald-50 text-emerald-600 px-2 py-1 rounded-full">
+                        Tersedia
+                    </span>
+
+                </div>
+
+                <a href="form-aksi.html?item=LAB-006"
+                   class="block text-center pink-gradient text-white font-bold text-sm py-3 rounded-xl mt-5 hover:opacity-90 transition">
+                    Ajukan Peminjaman
+                </a>
+
+            </article>
+
+
+
+            <!-- BARANG 7 -->
+            <article class="item-card bg-white border border-pink-100 rounded-2xl p-5 shadow-sm"
+                data-name="obeng set elektronik" data-code="LAB-007" data-category="peralatan">
+
+                <div class="bg-gradient-to-br from-pink-100 to-rose-50 rounded-xl h-40 flex items-center justify-center text-6xl">
+                    🪛
+                </div>
+
+                <div class="flex justify-between items-center mt-5">
+
+                    <span class="bg-pink-100 text-pink-700 px-3 py-1 rounded-full text-xs font-bold">
+                        Peralatan
+                    </span>
+
+                    <span class="text-xs text-slate-400">
+                        LAB-007
+                    </span>
+
+                </div>
+
+                <h3 class="font-bold text-slate-900 text-lg mt-4">
+                    Obeng Set Elektronik
+                </h3>
+
+                <p class="text-sm text-slate-500 mt-2">
+                    Peralatan untuk membantu proses pembongkaran perangkat elektronik.
+                </p>
+
+                <div class="border-t border-pink-100 mt-5 pt-4 flex justify-between text-sm">
+
+                    <span class="text-slate-500">Stok tersedia</span>
+                    <span class="font-bold text-emerald-600">10 / 14 unit</span>
+
+                </div>
+
+                <div class="mt-2 flex justify-between items-center">
+
+                    <span class="text-xs text-slate-400">Kondisi: Perlu Cek</span>
+
+                    <span class="text-xs bg-amber-50 text-amber-600 px-2 py-1 rounded-full">
+                        Perlu Cek
+                    </span>
+
+                </div>
+
+                <a href="form-aksi.html?item=LAB-007"
+                   class="block text-center pink-gradient text-white font-bold text-sm py-3 rounded-xl mt-5 hover:opacity-90 transition">
+                    Ajukan Peminjaman
+                </a>
+
+            </article>
+
+
+
+            <!-- BARANG 8 -->
+            <article class="item-card bg-white border border-pink-100 rounded-2xl p-5 shadow-sm"
+                data-name="tang crimping" data-code="LAB-008" data-category="peralatan">
+
+                <div class="bg-gradient-to-br from-pink-100 to-rose-50 rounded-xl h-40 flex items-center justify-center text-6xl">
+                    🛠️
+                </div>
+
+                <div class="flex justify-between items-center mt-5">
+
+                    <span class="bg-pink-100 text-pink-700 px-3 py-1 rounded-full text-xs font-bold">
+                        Peralatan
+                    </span>
+
+                    <span class="text-xs text-slate-400">
+                        LAB-008
+                    </span>
+
+                </div>
+
+                <h3 class="font-bold text-slate-900 text-lg mt-4">
+                    Tang Crimping
+                </h3>
+
+                <p class="text-sm text-slate-500 mt-2">
+                    Alat untuk memasang konektor pada kabel jaringan.
+                </p>
+
+                <div class="border-t border-pink-100 mt-5 pt-4 flex justify-between text-sm">
+
+                    <span class="text-slate-500">Stok tersedia</span>
+                    <span class="font-bold text-emerald-600">6 / 9 unit</span>
+
+                </div>
+
+                <div class="mt-2 flex justify-between items-center">
+
+                    <span class="text-xs text-slate-400">Kondisi: Baik</span>
+
+                    <span class="text-xs bg-emerald-50 text-emerald-600 px-2 py-1 rounded-full">
+                        Tersedia
+                    </span>
+
+                </div>
+
+                <a href="form-aksi.html?item=LAB-008"
+                   class="block text-center pink-gradient text-white font-bold text-sm py-3 rounded-xl mt-5 hover:opacity-90 transition">
+                    Ajukan Peminjaman
+                </a>
+
+            </article>
+
+
+        </div>
+
+
+        <!-- PESAN JIKA BARANG TIDAK DITEMUKAN -->
+        <div id="emptyMessage" class="hidden text-center py-16">
+
+            <div class="text-5xl">🔍</div>
+
+            <h3 class="font-bold text-xl text-slate-800 mt-4">
+                Barang Tidak Ditemukan
+            </h3>
+
+            <p class="text-slate-500 mt-2">
+                Coba gunakan kata kunci atau kategori lainnya.
+            </p>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- ================= INFORMASI ================= -->
+
+    <section class="max-w-7xl mx-auto px-6 pb-20">
+
+        <div class="bg-white border border-pink-100 rounded-2xl p-7 flex flex-col md:flex-row gap-5 items-center shadow-sm">
+
+            <div class="w-14 h-14 rounded-2xl bg-pink-100 flex items-center justify-center text-3xl shrink-0">
+                💗
+            </div>
+
+            <div>
+
+                <h3 class="font-bold text-slate-900 text-lg">
+                    Informasi Peminjaman
+                </h3>
+
+                <p class="text-slate-500 text-sm leading-6 mt-2">
+                    Sebelum mengajukan peminjaman, pastikan barang yang dipilih
+                    tersedia dan sesuai dengan kebutuhan praktik. Setiap pengajuan
+                    akan diperiksa oleh administrator laboratorium.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="bg-white border-t border-pink-100">
+
+        <div class="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row justify-between gap-4">
+
+            <div>
+
+                <h3 class="font-extrabold text-slate-900">
+                    SIMLAB<span class="text-pink-600">-RPL</span>
+                </h3>
+
+                <p class="text-sm text-slate-500 mt-2">
+                    Sistem Manajemen Inventaris & Peminjaman Lab RPL.
+                </p>
+
+            </div>
+
+            <p class="text-sm text-slate-400">
+                © 2026 SIMLAB-RPL. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- ================= JAVASCRIPT SEARCH & FILTER ================= -->
+
+    <script>
+
+        const searchInput = document.getElementById("searchInput");
+
+        const categoryFilter = document.getElementById("categoryFilter");
+
+        const cards = document.querySelectorAll(".item-card");
+
+        const itemCount = document.getElementById("itemCount");
+
+        const emptyMessage = document.getElementById("emptyMessage");
+
+
+        function filterItems() {
+
+            const keyword = searchInput.value.toLowerCase().trim();
+
+            const category = categoryFilter.value;
+
+            let visibleCount = 0;
+
+
+            cards.forEach(card => {
+
+                const name = card.dataset.name;
+
+                const code = card.dataset.code.toLowerCase();
+
+                const cardCategory = card.dataset.category;
+
+                const matchesSearch =
+                    name.includes(keyword) ||
+                    code.includes(keyword);
+
+                const matchesCategory =
+                    category === "semua" ||
+                    cardCategory === category;
+
+
+                if (matchesSearch && matchesCategory) {
+
+                    card.classList.remove("hidden");
+
+                    visibleCount++;
+
+                } else {
+
+                    card.classList.add("hidden");
+
+                }
+
+            });
+
+
+            // Update jumlah barang
+            itemCount.textContent = `Menampilkan ${visibleCount} barang`;
+
+
+            // Pesan barang tidak ditemukan
+            if (visibleCount === 0) {
+
+                emptyMessage.classList.remove("hidden");
+
+            } else {
+
+                emptyMessage.classList.add("hidden");
+
+            }
+
+        }
+
+
+        // Event pencarian
+        searchInput.addEventListener("input", filterItems);
+
+
+        // Event kategori
+        categoryFilter.addEventListener("change", filterItems);
+
+
+    </script>
+
+
+</body>
+</html>

@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SIMLAB-RPL | Sistem Inventaris Lab</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .pink-gradient {
+            background: linear-gradient(135deg, #f9a8d4, #ec4899, #be185d);
+        }
+
+        .pink-text {
+            background: linear-gradient(90deg, #ec4899, #be185d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .pink-card {
+            transition: all 0.3s ease;
+        }
+
+        .pink-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 30px rgba(236, 72, 153, 0.12);
+        }
+    </style>
+</head>
+
+<body class="bg-pink-50/40 text-slate-700">
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-pink-100">
+
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+
+            <!-- LOGO -->
+            <a href="index.html" class="flex items-center gap-3">
+
+                <div class="pink-gradient text-white w-11 h-11 rounded-xl flex items-center justify-center font-bold text-xl shadow-lg shadow-pink-200">
+                    S
+                </div>
+
+                <div>
+                    <h1 class="font-extrabold text-slate-900 text-lg">
+                        SIMLAB<span class="pink-text">-RPL</span>
+                    </h1>
+
+                    <p class="text-xs text-pink-400 tracking-widest">
+                        LABORATORY SYSTEM
+                    </p>
+                </div>
+
+            </a>
+
+            <!-- NAVIGATION -->
+            <nav class="hidden md:flex gap-8 font-semibold text-sm">
+
+                <a href="index.html" class="text-pink-600">
+                    Beranda
+                </a>
+
+                <a href="katalog.html" class="hover:text-pink-600 transition">
+                    Katalog
+                </a>
+
+                <a href="form-aksi.html" class="hover:text-pink-600 transition">
+                    Peminjaman
+                </a>
+
+            </nav>
+
+            <!-- LOGIN -->
+            <a href="login.html"
+               class="pink-gradient text-white px-5 py-3 rounded-xl font-semibold text-sm shadow-md shadow-pink-200 hover:opacity-90 transition">
+                Login Admin
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= HERO SECTION ================= -->
+
+    <section class="pink-gradient text-white overflow-hidden relative">
+
+        <!-- Decorative Circle -->
+        <div class="absolute -top-24 -right-20 w-80 h-80 bg-white/10 rounded-full blur-2xl"></div>
+        <div class="absolute -bottom-32 -left-20 w-96 h-96 bg-rose-300/20 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-6 py-24 grid md:grid-cols-2 gap-14 items-center relative z-10">
+
+            <!-- HERO TEXT -->
+            <div>
+
+                <span class="bg-white/20 text-white px-4 py-2 rounded-full text-xs font-bold border border-white/20">
+                    ♡ PORTAL LABORATORIUM RPL
+                </span>
+
+                <h2 class="text-4xl md:text-6xl font-extrabold leading-tight mt-7">
+
+                    Kelola Inventaris Lab Jadi
+
+                    <span class="text-pink-100">
+                        Lebih Mudah.
+                    </span>
+
+                </h2>
+
+                <p class="text-pink-50 mt-6 leading-7">
+
+                    Temukan alat praktik, periksa ketersediaan barang,
+                    dan ajukan peminjaman laboratorium dalam satu
+                    portal yang praktis dan terintegrasi.
+
+                </p>
+
+                <!-- BUTTON -->
+                <div class="flex flex-wrap gap-4 mt-8">
+
+                    <a href="katalog.html"
+                       class="bg-white text-pink-600 hover:bg-pink-50 px-6 py-3 rounded-xl font-bold shadow-lg transition">
+
+                        Jelajahi Katalog →
+
+                    </a>
+
+                    <a href="form-aksi.html"
+                       class="border border-white/60 hover:bg-white/15 px-6 py-3 rounded-xl font-bold transition">
+
+                        Ajukan Peminjaman
+
+                    </a>
+
+                </div>
+
+
+                <!-- STATISTIK -->
+                <div class="flex gap-10 mt-12">
+
+                    <div>
+                        <h3 class="text-3xl font-bold">8+</h3>
+                        <p class="text-pink-100 text-sm">Jenis Alat</p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-3xl font-bold">24/7</h3>
+                        <p class="text-pink-100 text-sm">Akses Portal</p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-3xl font-bold">1</h3>
+                        <p class="text-pink-100 text-sm">Portal Terpadu</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DASHBOARD PREVIEW -->
+            <div class="bg-white/20 border border-white/30 rounded-3xl p-7 backdrop-blur-xl shadow-2xl">
+
+                <div class="flex justify-between items-center mb-7">
+
+                    <div>
+                        <p class="text-pink-100 text-xs">
+                            SIMLAB OVERVIEW
+                        </p>
+
+                        <h3 class="text-xl font-bold mt-1">
+                            Ringkasan Laboratorium
+                        </h3>
+                    </div>
+
+                    <span class="bg-white/20 text-white px-3 py-1 rounded-full text-xs">
+                        ● Sistem Aktif
+                    </span>
+
+                </div>
+
+
+                <div class="grid grid-cols-2 gap-4">
+
+                    <!-- CARD 1 -->
+                    <div class="bg-white/20 p-6 rounded-2xl hover:bg-white/30 transition">
+
+                        <span class="text-3xl">💻</span>
+
+                        <h3 class="text-3xl font-bold mt-4">
+                            12
+                        </h3>
+
+                        <p class="text-pink-50 text-sm">
+                            Laptop Tersedia
+                        </p>
+
+                    </div>
+
+
+                    <!-- CARD 2 -->
+                    <div class="bg-white/20 p-6 rounded-2xl hover:bg-white/30 transition">
+
+                        <span class="text-3xl">🌐</span>
+
+                        <h3 class="text-3xl font-bold mt-4">
+                            5
+                        </h3>
+
+                        <p class="text-pink-50 text-sm">
+                            Perangkat Jaringan
+                        </p>
+
+                    </div>
+
+
+                    <!-- CARD 3 -->
+                    <div class="bg-white/20 p-6 rounded-2xl hover:bg-white/30 transition">
+
+                        <span class="text-3xl">🧰</span>
+
+                        <h3 class="text-3xl font-bold mt-4">
+                            24
+                        </h3>
+
+                        <p class="text-pink-50 text-sm">
+                            Alat Praktik
+                        </p>
+
+                    </div>
+
+
+                    <!-- CARD 4 -->
+                    <div class="bg-white p-6 rounded-2xl text-pink-600 hover:bg-pink-50 transition">
+
+                        <span class="text-3xl">📋</span>
+
+                        <h3 class="text-2xl font-bold mt-4">
+                            Mudah
+                        </h3>
+
+                        <p class="text-pink-400 text-sm">
+                            Pengajuan Online
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FITUR UNGGULAN ================= -->
+
+    <section class="max-w-7xl mx-auto px-6 py-24">
+
+        <div class="text-center max-w-2xl mx-auto">
+
+            <p class="text-pink-600 font-bold text-sm uppercase tracking-widest">
+                ♡ Fitur Unggulan
+            </p>
+
+            <h2 class="text-3xl font-extrabold text-slate-900 mt-3">
+
+                Semua Kebutuhan Lab dalam Satu Tempat
+
+            </h2>
+
+            <p class="text-slate-500 mt-4">
+
+                Akses informasi inventaris dan proses peminjaman
+                dengan lebih mudah dan terorganisir.
+
+            </p>
+
+        </div>
+
+
+        <div class="grid md:grid-cols-3 gap-7 mt-12">
+
+
+            <!-- FITUR 1 -->
+            <div class="pink-card bg-white p-8 rounded-2xl border border-pink-100 shadow-sm">
+
+                <div class="w-14 h-14 bg-pink-100 rounded-2xl flex items-center justify-center text-3xl">
+                    📦
+                </div>
+
+                <h3 class="font-bold text-xl text-slate-900 mt-6">
+                    Katalog Inventaris
+                </h3>
+
+                <p class="text-slate-500 mt-3 leading-7">
+
+                    Melihat daftar alat laboratorium, kategori,
+                    kondisi, dan jumlah stok yang tersedia.
+
+                </p>
+
+                <a href="katalog.html" class="inline-block mt-5 text-pink-600 font-semibold text-sm hover:text-pink-800">
+                    Lihat Katalog →
+                </a>
+
+            </div>
+
+
+            <!-- FITUR 2 -->
+            <div class="pink-card bg-white p-8 rounded-2xl border border-pink-100 shadow-sm">
+
+                <div class="w-14 h-14 bg-pink-100 rounded-2xl flex items-center justify-center text-3xl">
+                    📝
+                </div>
+
+                <h3 class="font-bold text-xl text-slate-900 mt-6">
+                    Peminjaman Online
+                </h3>
+
+                <p class="text-slate-500 mt-3 leading-7">
+
+                    Mengajukan peminjaman alat melalui formulir
+                    digital dengan proses yang lebih praktis.
+
+                </p>
+
+                <a href="form-aksi.html" class="inline-block mt-5 text-pink-600 font-semibold text-sm hover:text-pink-800">
+                    Ajukan Sekarang →
+                </a>
+
+            </div>
+
+
+            <!-- FITUR 3 -->
+            <div class="pink-card bg-white p-8 rounded-2xl border border-pink-100 shadow-sm">
+
+                <div class="w-14 h-14 bg-pink-100 rounded-2xl flex items-center justify-center text-3xl">
+                    📊
+                </div>
+
+                <h3 class="font-bold text-xl text-slate-900 mt-6">
+                    Dashboard Admin
+                </h3>
+
+                <p class="text-slate-500 mt-3 leading-7">
+
+                    Mengelola data barang, memantau stok,
+                    dan memeriksa transaksi peminjaman.
+
+                </p>
+
+                <a href="login.html" class="inline-block mt-5 text-pink-600 font-semibold text-sm hover:text-pink-800">
+                    Masuk Admin →
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= CALL TO ACTION ================= -->
+
+    <section class="max-w-7xl mx-auto px-6 pb-24">
+
+        <div class="pink-gradient rounded-3xl p-12 text-center text-white shadow-xl shadow-pink-200">
+
+            <div class="text-4xl mb-4">🎀</div>
+
+            <h2 class="text-3xl font-extrabold">
+                Butuh Alat untuk Praktik?
+            </h2>
+
+            <p class="mt-4 text-pink-50">
+                Periksa ketersediaan barang dan ajukan peminjaman sekarang.
+            </p>
+
+            <a href="katalog.html"
+               class="inline-block mt-7 bg-white text-pink-600 px-7 py-3 rounded-xl font-bold hover:bg-pink-50 transition shadow-lg">
+
+                Lihat Katalog
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="bg-white border-t border-pink-100">
+
+        <div class="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row justify-between gap-4">
+
+            <div>
+
+                <h3 class="font-extrabold text-slate-900">
+                    SIMLAB<span class="text-pink-600">-RPL</span>
+                </h3>
+
+                <p class="text-sm text-slate-500 mt-2">
+                    Sistem Manajemen Inventaris & Peminjaman Lab RPL.
+                </p>
+
+            </div>
+
+            <p class="text-sm text-slate-400">
+                © 2026 SIMLAB-RPL. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+</body>
+</html>
